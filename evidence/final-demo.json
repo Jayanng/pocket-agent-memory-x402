@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-21T00:55:42.767Z",
+  "network": "eip155:84532",
+  "pocket_service_id": "agent-memory-store-v1",
+  "pocket_transport": "SAGE gateway relay",
+  "payer": "0x5A54FE70f9f70055A934e6AeF22EDA3F451C373B",
+  "payee": "0x61aAFc67221f7193E334aAA6Da2044b58a3997FD",
+  "price_atomic": "10000",
+  "seller_balance_before_atomic": "20000",
+  "seller_balance_after_atomic": "30000",
+  "steps": [
+    {
+      "name": "seller_health",
+      "status": "ok",
+      "service": "agent-memory-store-x402",
+      "service_id": "agent-memory-store-v1",
+      "memory_transport": "pocket",
+      "network": "eip155:84532"
+    },
+    {
+      "name": "unpaid_rejected",
+      "status": 402,
+      "terms": {
+        "scheme": "exact",
+        "network": "eip155:84532",
+        "amount": "10000",
+        "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "payTo": "0x61aAFc67221f7193E334aAA6Da2044b58a3997FD",
+        "maxTimeoutSeconds": 300,
+        "extra": {
+          "name": "USDC",
+          "version": "2"
+        }
+      }
+    },
+    {
+      "name": "tampered_amount_rejected",
+      "status": 402,
+      "body": {
+        "error": "invalid_payment",
+        "reason": "wrong_amount"
+      }
+    },
+    {
+      "name": "bad_signature_rejected",
+      "status": 402,
+      "body": {
+        "error": "invalid_exact_evm_signature"
+      }
+    },
+    {
+      "name": "valid_payment_settled",
+      "status": 200,
+      "body": {
+        "paid": true,
+        "service_id": "agent-memory-store-v1",
+        "namespace": "x402-demo-1797814538779",
+        "key": "probe",
+        "value": "paid-exact-probe-1797814538779",
+        "version": 1,
+        "pocket": {
+          "transport": "sage-relay",
+          "service_id": "agent-memory-store-v1",
+          "operations": [
+            {
+              "operation": "identity",
+              "status": 200,
+              "via": "pocket-relay"
+            },
+            {
+              "operation": "namespace",
+              "status": 201,
+              "via": "pocket-relay"
+            },
+            {
+              "operation": "write",
+              "status": 201,
+              "via": "pocket-relay"
+            },
+            {
+              "operation": "read",
+              "status": 200,
+              "via": "pocket-relay"
+            }
+          ]
+        }
+      },
+      "receipt": {
+        "success": true,
+        "payer": "0x5a54fe70f9f70055a934e6aef22eda3f451c373b",
+        "transaction": "0x2b9778bb482aa67b792bea67b630b30b27406247fc4cf53feb36584754ef9900",
+        "network": "eip155:84532"
+      }
+    },
+    {
+      "name": "idempotent_retry_replayed",
+      "status": 200,
+      "same_body": true,
+      "same_receipt": true,
+      "seller_balance_atomic": "30000"
+    },
+    {
+      "name": "duplicate_payment_rejected",
+      "status": 409,
+      "body": {
+        "error": "duplicate_payment",
+        "payer": "0x5a54fe70f9f70055a934e6aef22eda3f451c373b",
+        "nonce": "0xce2e7a77ffcadc41549f8cfececfb9340f48bfb85aa69a5852d62f7680e0bb62"
+      }
+    },
+    {
+      "name": "idempotency_conflict_rejected",
+      "status": 409,
+      "body": {
+        "error": "idempotency_conflict"
+      }
+    },
+    {
+      "name": "settlement_verified_independently",
+      "transaction": "0x2b9778bb482aa67b792bea67b630b30b27406247fc4cf53feb36584754ef9900",
+      "explorer": "https://sepolia.basescan.org/tx/0x2b9778bb482aa67b792bea67b630b30b27406247fc4cf53feb36584754ef9900",
+      "block_number": 74463370,
+      "receipt_status": "success",
+      "transfer": {
+        "token": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "from": "0x5A54FE70f9f70055A934e6AeF22EDA3F451C373B",
+        "to": "0x61aAFc67221f7193E334aAA6Da2044b58a3997FD",
+        "amount_atomic": "10000"
+      },
+      "authorization_nonce": "0xce2e7a77ffcadc41549f8cfececfb9340f48bfb85aa69a5852d62f7680e0bb62",
+      "authorization_used": true
+    }
+  ],
+  "pocket_proof": "https://github.com/Jayanng/pocket-agent-memory-store/blob/main/evidence/proof.md"
+}
